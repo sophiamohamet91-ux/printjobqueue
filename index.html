@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Job Queue Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <small>COMPUTER APPLICATIONS DEPARTMENT • DATA STRUCTURES LAB</small>
+        <h1>Print Job Queue Management</h1>
+        <p>Computer lab printer simulation • Circular array • FIFO • Dynamic capacity</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="left-column">
+
+        <div class="card">
+            <small>01 / INPUT</small>
+            <h3>New job registration</h3>
+
+            <form id="jobForm">
+                <label>Job ID</label>
+                <input type="text" id="jobId" readonly>
+
+                <label>Student name</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter student name" required>
+
+                <label>Document name</label>
+                <input type="text" id="documentName"
+                       placeholder="Assignment.docx" required>
+
+                <label>Number of pages</label>
+                <input type="number" id="pages"
+                       min="1" placeholder="5" required>
+
+                <button type="submit" class="primary">
+                    Submit print job · enqueue()
+                </button>
+            </form>
+
+            <button type="button" id="clearForm" class="text-button">
+                Clear form
+            </button>
+        </div>
+
+        <div class="card">
+            <small>02 / TEST SCENARIOS</small>
+            <h3>Try the algorithm</h3>
+
+            <button id="addSample" class="primary">
+                Add sample job
+            </button>
+
+            <button id="loadWrapped" class="secondary">
+                Load wrapped full queue
+            </button>
+
+            <button id="reset" class="text-button">
+                Reset demo
+            </button>
+
+            <p class="hint">
+                Load a wrapped full queue, then add a sample to see
+                capacity grow from 4 to 8 while FIFO order remains unchanged.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="right-column">
+
+        <div class="card">
+            <small>03 / LIVE QUEUE STATE</small>
+
+            <div class="stats">
+                <div>
+                    <span>Size / waiting</span>
+                    <strong id="queueSize">0</strong>
+                </div>
+                <div>
+                    <span>Capacity</span>
+                    <strong id="capacity">4</strong>
+                </div>
+                <div>
+                    <span>Front index</span>
+                    <strong id="frontIndex">—</strong>
+                </div>
+                <div>
+                    <span>Rear index</span>
+                    <strong id="rearIndex">—</strong>
+                </div>
+            </div>
+
+            <div class="status">
+                <span id="emptyStatus">isEmpty() = true</span>
+                <span id="fullStatus">isFull() = false</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <small>04 / LOGICAL ORDER</small>
+            <h3>Print jobs waiting to be processed (FIFO)</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Job ID</th>
+                        <th>Student name</th>
+                        <th>Document name</th>
+                        <th>Pages</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="jobTable">
+                    <tr>
+                        <td colspan="4">No jobs waiting</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button id="dequeue" class="primary">
+                    Print next job · dequeue()
+                </button>
+
+                <button id="displayAll">displayAll()</button>
+                <button id="sizeButton">size()</button>
+                <button id="emptyButton">isEmpty()</button>
+                <button id="fullButton">isFull()</button>
+            </div>
+
+            <p id="message">Ready. Add a job or try a test scenario.</p>
+        </div>
+
+        <div class="card">
+            <small>05 / PHYSICAL STORAGE</small>
+            <h3>Circular array slots</h3>
+
+            <div id="arraySlots" class="array-slots">
+            </div>
+
+            <p class="hint">
+                F = front (next removed), R = rear (last inserted).
+                Next insertion index = (front + size) % capacity.
+            </p>
+
+            <button id="expandCapacity" class="secondary">
+                expandCapacity()
+            </button>
+        </div>
+
+        <div class="card">
+            <small>06 / TRACE</small>
+            <h3>Operation history</h3>
+
+            <ol id="history">
+                <li>Ready. Add a job or try a test scenario.</li>
+            </ol>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Functional reference for the assignment.
+    Simulated records only. Implement your own circular array queue.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
